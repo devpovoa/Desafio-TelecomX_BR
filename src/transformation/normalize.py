@@ -76,6 +76,54 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def encode_churn(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Cria coluna Churn_bin a partir da coluna Churn.
+
+    Args:
+        df: DataFrame com coluna 'Churn' contendo "Yes"/"No"
+
+    Returns:
+        DataFrame com nova coluna 'Churn_bin' (0 ou 1)
+    """
+    logger.info("Codificando Churn para binário")
+
+    df = df.copy()
+    df["Churn_bin"] = df["Churn"].map({"Yes": 1, "No": 0})
+
+    churn_rate = df["Churn_bin"].mean()
+    logger.info(f"Taxa de churn geral: {churn_rate:.2%}")
+
+    return df
+
+
+def tenure_bucket(df: pd.DataFrame, bins: list = None) -> pd.DataFrame:
+    """
+    Cria coluna tenure_group a partir de customer_tenure.
+
+    Args:
+        df: DataFrame com coluna 'customer_tenure'
+        bins: Lista de bins para pd.cut(). Default: [0, 6, 12, 36, float('inf')]
+
+    Returns:
+        DataFrame com nova coluna 'tenure_group'
+    """
+    logger.info("Criando grupos de tenure")
+
+    df = df.copy()
+
+    if bins is None:
+        bins = [0, 6, 12, 36, float("inf")]
+
+    labels = ["0-6 meses", "6-12 meses", "1-3 anos", "3+ anos"]
+
+    df["tenure_group"] = pd.cut(df["customer_tenure"], bins=bins, labels=labels)
+
+    logger.info(f"Distribuição de tenure_group:\n{df['tenure_group'].value_counts()}")
+
+    return df
+
+
 def save_interim(df: pd.DataFrame, path: Path) -> None:
     """Salva dataset intermediário em parquet."""
     path.parent.mkdir(parents=True, exist_ok=True)
