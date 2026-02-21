@@ -1,0 +1,10 @@
+[flake8]
+exclude =
+    .venv,
+    .git,
+    __pycache__,
+    data,
+    logs,
+    notebooks
+
+max-line-length = 88

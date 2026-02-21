@@ -1,0 +1,21 @@
+# ambiente virtual
+.venv/
+
+# dados
+data/raw/*
+data/interim/*
+data/processed/*
+
+# exceção para manter a pasta
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# jupyter
+.ipynb_checkpoints/
+
+# python
+__pycache__/
+*.pyc
+
+logs/
