@@ -15,3 +15,5 @@ precommit:
 
 run:
 	python -m src.extraction.main
+transform:
+	python -m src.transformation.main
