@@ -142,7 +142,7 @@ jupyter notebook notebooks/01_eda_churn.ipynb
 
 ---
 
-## � Principais Descobertas
+## Principais Descobertas
 
 Com base na análise exploratória realizada, foram identificados padrões críticos de churn:
 
@@ -155,63 +155,6 @@ Com base na análise exploratória realizada, foram identificados padrões crít
 
 💼 **Recomendações:** Investir em retenção de novos clientes, oferecer contratos anuais com descontos, e promover serviços complementares.
 
----
-
-## �🚀 Pré-requisitos
-
-- **Python** 3.9+ (recomendado 3.11+)
-- **pip** ou **Poetry** para gerenciamento de dependências
-- **Virtualenv** ou **conda** (altamente recomendado)
-- **Git** para controle de versão
-
-### Configuração do Ambiente
-
-**Opção 1: Usando venv (recomendado)**
-
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-
-pip install -r requirements.txt
-```
-
-**Opção 2: Poetry**
-```bash
-poetry install && poetry shell
-```
-
----
-
-## 📚 Detalhes dos Módulos
-
-### 🔄 Extraction — `src/extraction/`
-
-**O quê:** Lê dados brutos (JSON) e persiste em formato intermediário.
-
-- **`client.py`** — Leitor de dados
-- **`main.py`** — Orquestrador
-
-### 🔧 Transformation — `src/transformation/`
-
-**O quê:** Limpeza, validação e normalização de features.
-
-- **`normalize.py`** — Funções de normalização
-- **`main.py`** — Orquestrador
-
-### 📊 Visualization — `src/visualization/`
-
-**O quê:** Gera gráficos e relatórios visuais.
-
-- **`charts.py`** — Visualizações com Matplotlib, Seaborn, Plotly
-
-### 🛠️ Utils — `src/utils/`
-
-**O quê:** Funcionalidades transversais (logging, helpers).
-
-- **`logger.py`** — Sistema centralizado de logs
-
-
----
 
 ## 🎓 Como Reproduzir a Análise do Challenge
 
@@ -238,47 +181,6 @@ O notebook contém todas as 11 etapas do challenge com explicações e insights 
 customer_id,age_group,tenure_months,normalized_charges,has_churned
 001,40-50,24,0.85,0
 ```
-
----
-
-## 📈 Logging Estruturado
-
-Todos os módulos utilizam sistema centralizado (`src/utils/logger.py`):
-
-```
-2026-02-21 14:30:45.123 - INFO - extraction - ✅ 50,000 registros extraídos
-2026-02-21 14:30:47.789 - DEBUG - transformation - Normalizando 15 features
-```
-
----
-
-## ✅ Boas Práticas
-
-- **Ambiente:** Sempre ative virtualenv antes de trabalhar
-- **Dados:** Armazene brutos em S3/GCS; versionione apenas processados
-- **Docs:** Docstrings em funções públicas
-- **Git:** Commits atômicos + branches `feature/`, `fix/`, `docs/`
-
----
-
-## 🤝 Como Contribuir
-
-1. **Abra uma Issue** descrevendo bug ou sugestão
-2. **Crie uma branch:** `git checkout -b feature/sua-funcionalidade`
-3. **Commit:** `git commit -m "feat: descrição clara"`
-4. **Push & Pull Request:** `git push origin feature/...`
-
----
-
-## 🗺️ Próximas Etapas
-
-- [ ] Modelo preditivo de ML (Classificação: Churners vs Retainers)
-- [ ] Validação cruzada e otimização de hiperparâmetros
-- [ ] API REST para previsão em tempo real
-- [ ] Dashboard interativo (Streamlit/Dash) com métricas de churn
-- [ ] CI/CD com GitHub Actions
-- [ ] Docker image para ambiente reproduzível
-
 ---
 
 ## 📄 Licença
@@ -286,20 +188,3 @@ Todos os módulos utilizam sistema centralizado (`src/utils/logger.py`):
 MIT © 2026 — Veja [LICENSE](LICENSE) para detalhes completos.
 
 ---
-
-## 👥 Autores
-
-| Contato | Link |
-|---------|------|
-| GitHub | [github.com/devpovoa](https://github.com/devpovoa) |
-| Issues | [Reportar bugs](https://github.com/devpovoa/telecomx-churn/issues) |
-
----
-
-## 🙏 Agradecimentos
-
-Pandas, NumPy, Scikit-learn e comunidade Python por ferramentas open-source incríveis.
-
----
-
-**Status:** ✅ Em desenvolvimento ativo | **v0.2.0** | **Fev/2026**
